@@ -283,4 +283,15 @@ a.listing:hover{box-shadow:var(--shadow);color:var(--ink)}
 .hero__now svg{color:var(--blue)}
 .hero__now:hover{color:var(--blue)}
 .h1--hero{font-size:clamp(28px,2.6vw,38px)}
+/* Language switch */
+.nav{margin-left:auto}
+.lang{display:flex;align-items:center;font-size:14px;font-weight:500;letter-spacing:.02em}
+.lang a{color:var(--muted);text-decoration:none;padding:8px 6px;min-width:32px;text-align:center}
+.lang a+a{border-left:1px solid var(--line)}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);font-weight:600}
+@media (max-width:980px){.lang{margin-left:auto}}
+.lang-foot{display:flex;gap:14px}
+.lang-foot a{text-decoration:none}
+.lang-foot a[aria-current]{color:var(--ink)}
 .concept-bar{background:var(--tint);color:var(--ink);font-size:14px;line-height:1.4;text-align:center;padding:8px var(--padx)}

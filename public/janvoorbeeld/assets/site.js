@@ -7,7 +7,8 @@
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      btn.setAttribute('aria-label', open ? 'Menu openen' : 'Menu sluiten');
+      var en = document.documentElement.lang === 'en';
+      btn.setAttribute('aria-label', open ? (en ? 'Open menu' : 'Menu openen') : (en ? 'Close menu' : 'Menu sluiten'));
       menu.hidden = open;
     });
     document.addEventListener('keydown', function (e) {
