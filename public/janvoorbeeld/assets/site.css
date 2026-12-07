@@ -277,4 +277,10 @@ a.listing:hover{box-shadow:var(--shadow);color:var(--ink)}
 }
 /* Werkwijze: white breathing room between the step chapters */
 .sticky-wrap + .sticky-wrap{margin-top:clamp(40px,5vw,72px)}
+/* Hero: the house that is for sale now, as a line under the buttons */
+.hero__now{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.hero__now span{color:var(--muted);font-weight:400}
+.hero__now svg{color:var(--blue)}
+.hero__now:hover{color:var(--blue)}
+.h1--hero{font-size:clamp(28px,2.6vw,38px)}
 .concept-bar{background:var(--tint);color:var(--ink);font-size:14px;line-height:1.4;text-align:center;padding:8px var(--padx)}
