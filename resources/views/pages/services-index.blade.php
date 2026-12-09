@@ -17,10 +17,6 @@
 	$kantEnKlaar = [
 		['/nl/klantportaal-laten-maken', 'Klantportaal laten maken', 'Informatie en acties voor uw klanten op één plek.'],
 		['/nl/processen-automatiseren', 'Processen automatiseren', 'Terugkerend werk dat vanzelf loopt.'],
-		['/nl/ai-telefoniste', 'AI Telefoniste', 'Neemt 24/7 de telefoon op, beantwoordt vragen en verbindt door.'],
-		['/' . $locale . '/accessguard', 'AccessGuard', 'Overzicht van wie waar toegang toe heeft in Microsoft 365.'],
-		['/nl/backup-check', 'Gratis backup-check', 'We kijken of uw back-ups echt terug te zetten zijn.'],
-		['/' . $locale . '/tools', 'Gratis tools', 'IBAN, btw, postcode, pdf en meer.'],
 	];
 @endphp
 
@@ -49,11 +45,18 @@
 				</div>
 			@endforeach
 
-			<h2 style="border-top:1px solid #DAD7D0;padding-top:24px;margin-top:28px">Kant-en-klaar en gratis</h2>
+			<h2 style="border-top:1px solid #DAD7D0;padding-top:24px;margin-top:28px">Meer maatwerk</h2>
 			<div class="bg2-dienstlijst" style="border-top:0">
 				@foreach ($kantEnKlaar as [$href, $titel, $tekst])
 					<a href="{{ $href }}"><span class="bg2-dienst-titel">{{ $titel }}</span><span>{{ $tekst }}</span></a>
 				@endforeach
+			</div>
+
+
+			<div class="bg2-blok bg2-blok-grijs" style="margin-top:20px">
+				<div class="bg2-blok-kop">Voorbeelden van ons werk</div>
+				<p style="margin:0 0 8px">Onze eigen producten, zoals de AI-telefoniste en AccessGuard, en de gratis online tools staan bij de cases.</p>
+				<a href="/nl/cases" class="bg2-sterk">Bekijk de cases</a>
 			</div>
 
 			<h2 style="margin-top:28px">Losse klussen</h2>

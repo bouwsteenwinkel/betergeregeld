@@ -41,9 +41,8 @@
 			<div class="bg2-voet-kop">{{ $en ? 'More' : 'Meer' }}</div>
 			<a href="/{{ $currentLocale }}/over">{{ __('Over ons') }}</a><br>
 			<a href="/nl/blog">Blog</a><br>
-			<a href="/{{ $currentLocale }}/tools">{{ $en ? 'Free tools' : 'Gratis tools' }}</a><br>
-			<a href="/nl/ai-telefoniste">{{ $en ? 'AI receptionist' : 'AI Telefoniste' }}</a><br>
-			<a href="/{{ $currentLocale }}/accessguard">AccessGuard</a><br>
+			<a href="/nl/cases">Cases</a><br>
+			<a href="/{{ $currentLocale }}/tools">{{ $en ? 'Free tools' : 'Online tools' }}</a><br>
 			@auth
 				<a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a>
 			@else

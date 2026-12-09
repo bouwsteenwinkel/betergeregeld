@@ -8,7 +8,13 @@ class ToolsIndexController extends Controller
 {
 	public function show(string $locale): View
 	{
-		$sections = [
+		return view('pages.tools-index', ['sections' => self::sections()]);
+	}
+
+	/** De tools per groep; ook gebruikt door de pagina Cases. */
+	public static function sections(): array
+	{
+		return [
 			[
 				'key' => 'finance',
 				'title_nl' => 'Financieel & compliance',
@@ -253,7 +259,5 @@ class ToolsIndexController extends Controller
 				],
 			],
 		];
-
-		return view('pages.tools-index', ['sections' => $sections]);
 	}
 }

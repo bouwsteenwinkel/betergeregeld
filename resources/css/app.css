@@ -401,3 +401,19 @@ body { font-size: 17px; line-height: 1.55; }
 	.bg2-portaal-tabs a { flex: 0 0 auto; padding: 10px 14px; color: #3E4A54; text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
 	.bg2-portaal-tabs a.is-actief { color: #1C2733; border-bottom-color: #245563; }
 }
+
+/* Cases (december 2026) */
+.bg2-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+@media (max-width: 420px) { .bg2-cases { grid-template-columns: 1fr; } }
+.bg2-case { background: #fff; border: 1px solid #DAD7D0; padding: 22px 24px; display: flex; flex-direction: column; }
+.bg2-case h3 { margin: 0 0 8px; font-size: 21px; font-weight: 700; color: #1C2733; }
+.bg2-case p { margin: 0 0 14px; color: #3E4A54; }
+.bg2-case-les { background: #F3F2EE; border-left: 3px solid #245563; padding: 10px 14px; font-size: 16px; color: #3E4A54; margin-bottom: 16px; }
+.bg2-case-les strong { display: block; color: #1C2733; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.bg2-case-voet { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; justify-content: space-between; }
+.bg2-case-voet a { color: #245563; }
+.bg2-toolgroepen { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 40px; margin-top: 16px; }
+.bg2-toollijst { list-style: none; margin: 0 0 16px; padding: 0; }
+.bg2-toollijst li { border-top: 1px solid #DAD7D0; padding: 10px 0; }
+.bg2-toollijst a { display: block; font-weight: 600; color: #245563; }
+.bg2-toollijst span { display: block; font-size: 15px; color: #5A6670; }

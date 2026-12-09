@@ -429,6 +429,12 @@ Route::prefix('{locale}')
 			});
 		});
 
+		// Cases (december 2026): eigen producten en tools als voorbeelden van ons werk. Alleen NL.
+		Route::get('/cases', fn (string $locale) => $locale === 'nl'
+			? view('pages.cases')
+			: redirect('/nl/cases', 301)
+		)->name('cases');
+
 		// Huisstijl december 2026: hulp op afstand (TeamViewer) en de dienstpagina Websites. Alleen NL.
 		Route::get('/hulp-op-afstand', fn (string $locale) => $locale === 'nl'
 			? view('pages.hulp-op-afstand')

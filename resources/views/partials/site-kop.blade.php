@@ -55,6 +55,7 @@
 					@endforeach
 				</div>
 			</div>
+			<a href="/nl/cases" class="{{ $kopActief(request()->is('*/cases')) }}">Cases</a>
 			<a href="/{{ $currentLocale }}/over" class="{{ $kopActief(request()->is('*/over')) }}">{{ __('Over ons') }}</a>
 			<a href="/nl/blog" class="{{ $kopActief(request()->is('*blog*')) }}">Blog</a>
 			<a href="/{{ $currentLocale }}/contact" class="{{ $kopActief(request()->is('*contact*')) }}">{{ __('Contact') }}</a>
@@ -75,6 +76,7 @@
 					<a href="{{ $href }}" class="bg2-mobiel-sub">{{ $label }}</a>
 				@endforeach
 			@endforeach
+			<a href="/nl/cases">Cases</a>
 			<a href="/{{ $currentLocale }}/over">{{ __('Over ons') }}</a>
 			<a href="/nl/blog">Blog</a>
 			<a href="/{{ $currentLocale }}/contact">{{ __('Contact') }}</a>
