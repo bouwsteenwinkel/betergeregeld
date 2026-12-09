@@ -37,7 +37,7 @@
 	<meta name="geo.placename" content="Bussum">
 	<meta name="geo.position" content="52.275;5.166">
 	<meta name="ICBM" content="52.275, 5.166">
-	<meta name="theme-color" content="#0f172a">
+	<meta name="theme-color" content="#1C2733">
 	<meta name="format-detection" content="telephone=no">
 	<meta name="apple-mobile-web-app-title" content="Beter Geregeld">
 	<meta name="application-name" content="Beter Geregeld">
@@ -90,7 +90,7 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 
 	{{-- Organization + LocalBusiness baseline JSON-LD --}}
@@ -189,127 +189,7 @@
 		$linkKlasse = fn (bool $actief) => $actief ? 'text-[color:var(--color-ink)]' : 'text-[color:var(--color-ink-muted)] hover:text-[color:var(--color-ink)]';
 	@endphp
 
-	<header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-[color:var(--color-line)]">
-		<div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
-			<a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-				<span class="flex items-center justify-center w-9 h-9 rounded-lg bg-[color:var(--color-ink)] text-white font-black text-sm tracking-tight">BG</span>
-				<span class="flex flex-col leading-tight">
-					<span class="font-bold text-[color:var(--color-ink)] whitespace-nowrap">Beter Geregeld ICT</span>
-					<span class="text-[11px] text-[color:var(--color-ink-soft)] hidden sm:inline">{{ $en ? 'Less manual work' : 'Minder handmatig werk' }}</span>
-				</span>
-			</a>
-
-			{{-- Desktop vanaf lg: tussen 768 en ~1100 px liep de rij eerder over. --}}
-			<nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-sm" aria-label="{{ __('Hoofdnavigatie') }}">
-				<div class="flex items-center gap-4 xl:gap-6 font-medium whitespace-nowrap">
-					<div class="relative" id="bg-oplossingen">
-						<button type="button" id="bg-oplossingen-knop" class="inline-flex items-center gap-1 font-medium {{ $linkKlasse($oplossingenActief) }}" aria-expanded="false" aria-controls="bg-oplossingen-paneel">
-							{{ $en ? 'Solutions' : 'Oplossingen' }}
-							<svg class="w-3 h-3 transition-transform" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-						</button>
-						<div id="bg-oplossingen-paneel" class="hidden absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[560px]">
-							<div class="rounded-2xl border border-[color:var(--color-line)] bg-white shadow-xl p-5 grid grid-cols-2 gap-6 whitespace-normal">
-								@foreach ($navOplossingen as $groep => $items)
-									<div>
-										<p class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--color-ink-soft)] mb-2">{{ $groep }}</p>
-										<ul class="space-y-0.5">
-											@foreach ($items as [$href, $label, $sub])
-												<li>
-													<a href="{{ $href }}" class="block rounded-lg px-3 py-2 hover:bg-[color:var(--color-surface-2)] focus-visible:bg-[color:var(--color-surface-2)]">
-														<span class="block text-[color:var(--color-ink)] font-semibold">{{ $label }}</span>
-														<span class="block text-xs text-[color:var(--color-ink-muted)] font-normal">{{ $sub }}</span>
-													</a>
-												</li>
-											@endforeach
-										</ul>
-									</div>
-								@endforeach
-							</div>
-						</div>
-					</div>
-					@unless ($en)
-						<a href="/nl#praktijkvoorbeelden" class="{{ $linkKlasse(false) }}">Praktijkvoorbeelden</a>
-						@endunless
-					{{-- Tools pas vanaf xl in de rij; daaronder via Oplossingen (anders past de rij op 1024 px niet). --}}
-					<a href="/{{ $currentLocale }}/tools" class="hidden xl:inline {{ $linkKlasse(request()->is('*tools*')) }}">{{ __('Tools') }}</a>
-					<a href="/{{ $currentLocale }}/prijzen" class="{{ $linkKlasse(request()->is('*prijzen*')) }}">{{ __('Prijzen') }}</a>
-					<a href="/{{ $currentLocale }}/over" class="{{ $linkKlasse(request()->is('*/over')) }}">{{ __('Over ons') }}</a>
-					<a href="/{{ $currentLocale }}/contact" class="{{ $linkKlasse(request()->is('*contact*')) }}">{{ __('Contact') }}</a>
-				</div>
-
-				<div class="flex items-center gap-1.5 text-xs font-semibold">
-					@foreach (\App\Http\Middleware\SetLocale::SUPPORTED as $loc)
-						<a href="/{{ $loc }}{{ $pathTail }}"
-							class="px-2 py-1 rounded uppercase tracking-wider {{ $loc === $currentLocale ? 'bg-[color:var(--color-ink)] text-white' : 'text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]' }}">
-							{{ $loc }}
-						</a>
-					@endforeach
-				</div>
-
-				@auth
-					<a href="{{ route('dashboard') }}" class="text-[color:var(--color-ink-muted)] hover:text-[color:var(--color-ink)] font-medium">{{ __('Dashboard') }}</a>
-					<form method="POST" action="{{ route('logout') }}">
-						@csrf
-						<button type="submit" class="text-[color:var(--color-ink-muted)] hover:text-[color:var(--color-ink)]">{{ __('Uitloggen') }}</button>
-					</form>
-				@else
-					<a href="{{ route('login') }}" class="hidden xl:inline text-[color:var(--color-ink-muted)] hover:text-[color:var(--color-ink)]">{{ __('Inloggen') }}</a>
-					{{-- Was "Plan gesprek" naar /nl/afspraak; sinds 13-10 de ProcesScan op dezelfde afsprakenpagina. --}}
-					<a href="{{ $navScan }}" class="btn-accent text-sm whitespace-nowrap" data-track="nav_process_scan">
-						{{ $en ? 'Free process scan' : 'Gratis ProcesScan' }}
-						<svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-					</a>
-				@endauth
-			</nav>
-
-			{{-- Mobiel en tablet: hamburger-knop --}}
-			<button type="button" id="bg-nav-toggle" class="lg:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-[color:var(--color-ink)] hover:bg-[color:var(--color-surface-2)]" aria-label="{{ __('Menu') }}" aria-expanded="false" aria-controls="bg-mobile-nav">
-				<svg id="bg-nav-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-				<svg id="bg-nav-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-			</button>
-		</div>
-
-		{{-- Mobiel uitklap-menu --}}
-		<div id="bg-mobile-nav" class="lg:hidden hidden border-t border-[color:var(--color-line)] bg-white max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
-			<nav class="px-6 py-4 flex flex-col gap-1 text-[15px]" aria-label="{{ __('Mobiele navigatie') }}">
-				@unless ($en)
-					<a href="/nl#processcan" class="py-2 text-[color:var(--color-ink)] font-semibold">ProcesScan</a>
-					<a href="/nl#praktijkvoorbeelden" class="py-2 text-[color:var(--color-ink-muted)]">Praktijkvoorbeelden</a>
-				@endunless
-				@foreach ($navOplossingen as $groep => $items)
-					<p class="pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--color-ink-soft)]">{{ $groep }}</p>
-					@foreach ($items as [$href, $label])
-						<a href="{{ $href }}" class="py-2 text-[color:var(--color-ink-muted)]">{{ $label }}</a>
-					@endforeach
-				@endforeach
-				<div class="mt-2 pt-2 border-t border-[color:var(--color-line)] flex flex-col">
-					<a href="/{{ $currentLocale }}/prijzen" class="py-2 {{ request()->is('*prijzen*') ? 'text-[color:var(--color-ink)] font-semibold' : 'text-[color:var(--color-ink-muted)]' }}">{{ __('Prijzen') }}</a>
-					<a href="/{{ $currentLocale }}/over" class="py-2 {{ request()->is('*/over') ? 'text-[color:var(--color-ink)] font-semibold' : 'text-[color:var(--color-ink-muted)]' }}">{{ __('Over ons') }}</a>
-					<a href="/{{ $currentLocale }}/contact" class="py-2 {{ request()->is('*contact*') ? 'text-[color:var(--color-ink)] font-semibold' : 'text-[color:var(--color-ink-muted)]' }}">{{ __('Contact') }}</a>
-				</div>
-
-				<div class="flex items-center gap-1.5 text-xs font-semibold pt-3 mt-2 border-t border-[color:var(--color-line)]">
-					@foreach (\App\Http\Middleware\SetLocale::SUPPORTED as $loc)
-						<a href="/{{ $loc }}{{ $pathTail }}" class="px-2 py-1 rounded uppercase tracking-wider {{ $loc === $currentLocale ? 'bg-[color:var(--color-ink)] text-white' : 'text-[color:var(--color-ink-soft)]' }}">{{ $loc }}</a>
-					@endforeach
-				</div>
-
-				@auth
-					<a href="{{ route('dashboard') }}" class="py-2 text-[color:var(--color-ink-muted)] font-medium mt-1">{{ __('Dashboard') }}</a>
-					<form method="POST" action="{{ route('logout') }}" class="pt-1">
-						@csrf
-						<button type="submit" class="py-2 text-left text-[color:var(--color-ink-muted)]">{{ __('Uitloggen') }}</button>
-					</form>
-				@else
-					<a href="{{ route('login') }}" class="py-2 text-[color:var(--color-ink-muted)] mt-1">{{ __('Inloggen') }}</a>
-					<a href="{{ $navScan }}" class="btn-accent text-sm justify-center mt-2" data-track="nav_process_scan_mobiel">
-						{{ $en ? 'Free process scan' : 'Gratis ProcesScan' }}
-						<svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-					</a>
-				@endauth
-			</nav>
-		</div>
-	</header>
+	@include('partials.site-kop')
 
 	<script>
 		(function () {
@@ -358,76 +238,7 @@
 		@yield('content')
 	</main>
 
-	<footer class="mt-0 section-dark">
-		<div class="max-w-[1400px] mx-auto px-6 pt-16 pb-8">
-			<div class="grid lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-10 mb-12">
-				<div>
-					<div class="flex items-center gap-3 mb-4">
-						<span class="flex items-center justify-center w-10 h-10 rounded-lg bg-[color:var(--color-accent)] text-[color:var(--color-ink)] font-black">BG</span>
-						<span class="font-bold text-lg">Beter Geregeld ICT</span>
-					</div>
-					<p class="text-sm text-[color:var(--color-on-dark-muted)] leading-relaxed max-w-sm">
-						{{ $currentLocale === 'en'
-							? 'Custom web applications, integrations and technical optimisation. Since 1989.'
-							: 'Maatwerk webapplicaties, koppelingen en technische optimalisatie. Sinds 1989.' }}
-					</p>
-				</div>
-				<div>
-					<h3 class="font-semibold mb-4 text-sm tracking-wide uppercase text-[color:var(--color-on-dark-soft)]">{{ __('Diensten') }}</h3>
-					<ul class="space-y-2 text-sm text-[color:var(--color-on-dark-muted)]">
-						<li><a href="/{{ $currentLocale }}/slimmer-werken-met-ai" class="text-white hover:text-[color:var(--color-accent)] font-semibold">{{ $currentLocale === 'en' ? 'Working smarter with AI' : 'Slimmer werken met AI' }}</a></li>
-						{{-- Kernaanbod (11-09-2026), alleen Nederlandse pagina's. --}}
-						<li><a href="/nl/ai-telefoniste" class="text-white hover:text-[color:var(--color-accent)] font-semibold">{{ $currentLocale === 'en' ? 'AI receptionist' : 'AI Telefoniste' }}</a></li>
-						<li><a href="/nl/maatwerk-webapplicatie" class="hover:text-white">{{ $currentLocale === 'en' ? 'Custom web applications' : 'Maatwerk webapplicatie' }}</a></li>
-						<li><a href="/nl/klantportaal-laten-maken" class="hover:text-white">{{ $currentLocale === 'en' ? 'Client portals' : 'Klantportaal' }}</a></li>
-						<li><a href="/nl/api-koppelingen" class="hover:text-white">{{ $currentLocale === 'en' ? 'API integrations' : 'API-koppelingen' }}</a></li>
-						<li><a href="/nl/processen-automatiseren" class="hover:text-white">{{ $currentLocale === 'en' ? 'Process automation' : 'Processen automatiseren' }}</a></li>
-						<li><a href="/{{ $currentLocale }}/diensten" class="hover:text-white">{{ $currentLocale === 'en' ? 'All services' : 'Alle diensten' }}</a></li>
-					</ul>
-				</div>
-				<div>
-					<h3 class="font-semibold mb-4 text-sm tracking-wide uppercase text-[color:var(--color-on-dark-soft)]">{{ __('Tools') }}</h3>
-					<ul class="space-y-2 text-sm text-[color:var(--color-on-dark-muted)]">
-						<li><a href="/{{ $currentLocale }}/tools/iban-check" class="hover:text-white">IBAN check</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/vat-check" class="hover:text-white">{{ __('VAT check') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/postcode-check" class="hover:text-white">{{ __('Postcode check') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/ip-lookup" class="hover:text-white">{{ __('IP lookup') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/json-formatter" class="hover:text-white">JSON formatter</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/diff" class="hover:text-white">{{ __('Diff checker') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/favicon-generator" class="hover:text-white">{{ __('Favicon generator') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/speedtest" class="hover:text-white">{{ __('Speedtest') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/pdf-merge" class="hover:text-white">{{ __('PDF merge') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/pdf-redact" class="hover:text-white">{{ __('PDF redact') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/tools/boekhouden" class="hover:text-white">{{ __('Boekhouden') }}</a></li>
-					</ul>
-				</div>
-				<div>
-					<h3 class="font-semibold mb-4 text-sm tracking-wide uppercase text-[color:var(--color-on-dark-soft)]">{{ __('Bedrijf') }}</h3>
-					<ul class="space-y-2 text-sm text-[color:var(--color-on-dark-muted)]">
-						<li><a href="/{{ $currentLocale }}/over" class="hover:text-white">{{ __('Over ons') }}</a></li>
-						<li><a href="/{{ $currentLocale }}/contact" class="hover:text-white">{{ __('Contact') }}</a></li>
-					</ul>
-				</div>
-				<div>
-					<h3 class="font-semibold mb-4 text-sm tracking-wide uppercase text-[color:var(--color-on-dark-soft)]">{{ __('Contact') }}</h3>
-					<ul class="space-y-2 text-sm text-[color:var(--color-on-dark-muted)]">
-						<li><a href="mailto:info@betergeregeld.com" class="hover:text-white">info@betergeregeld.com</a></li>
-						<li><a href="tel:+31882545101" class="hover:text-white">088-2545101</a></li>
-						<li class="pt-1 text-xs text-[color:var(--color-on-dark-soft)]">T.B. Huurmanlaan 5<br>1403 SL Bussum</li>
-					</ul>
-				</div>
-			</div>
-
-			<div class="pt-6 border-t border-[color:var(--color-on-dark-line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[color:var(--color-on-dark-soft)]">
-				<div>&copy; {{ date('Y') }} Beter Geregeld ICT. {{ __('Alle rechten voorbehouden.') }}</div>
-				<div class="flex gap-5">
-					<a href="{{ route('legal.privacy') }}" class="hover:text-white">{{ __('Privacy') }}</a>
-					<a href="{{ route('legal.terms') }}" class="hover:text-white">{{ __('Voorwaarden') }}</a>
-					<a href="{{ route('legal.cookies') }}" class="hover:text-white">{{ __('Cookiebeleid') }}</a>
-				</div>
-			</div>
-		</div>
-	</footer>
+	@include('partials.site-voet')
 
 	@stack('scripts')
 </body>

@@ -33,7 +33,14 @@ class ContactController extends Controller
 			'website' => ['nullable', 'string', 'max:255'],
 			'company' => ['nullable', 'string', 'max:190'],
 			'phone' => ['nullable', 'string', 'max:60'],
+			'terugbellen' => ['nullable', 'boolean'],
 		]);
+
+		// Vinkje "Bel mij liever terug" (huisstijl december 2026): vooraan in het bericht, zodat het opvalt.
+		if (! empty($data['terugbellen'])) {
+			$data['message'] = "[Graag terugbellen]\n\n" . $data['message'];
+		}
+		unset($data['terugbellen']);
 
 		// Drie drempels tegen de spamstroom van 12-09-2026 (ruim 100 van de 648 berichten):
 		// het lokvakje, de Cloudflare-mensencheck en een inhoudelijke score. De snelheids-

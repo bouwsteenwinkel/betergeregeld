@@ -787,4 +787,6 @@ Route::prefix('{locale}')
 		// Snelheidslimiet op het versturen (12-09-2026): één IP stuurde 30 spamberichten.
 		Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact-form')->name('contact.store');
 		Route::get('/contact/sent', [ContactController::class, 'sent'])->name('contact.sent');
+		// Ticketformulier (december 2026): zelfde snelheidslimiet als het contactformulier.
+		Route::post('/ticket', [\App\Http\Controllers\TicketController::class, 'store'])->middleware('throttle:contact-form')->name('tickets.store');
 	});

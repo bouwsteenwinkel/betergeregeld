@@ -15,4 +15,10 @@ return [
 	 */
 	'notify_email' => env('CONTACT_NOTIFY_EMAIL', 'dennis@bouwsteenwinkel.nl'),
 
+	/*
+	 * Waar nieuwe tickets en klantreacties heen gaan (december 2026, besluit Joshua: info@).
+	 * Onderwerp begint met [TICKET] of [TICKET][SPOED], zodat er in de mailbox op gefilterd kan worden.
+	 */
+	'ticket_email' => env('TICKET_NOTIFY_EMAIL', 'info@betergeregeld.com'),
+
 ];
