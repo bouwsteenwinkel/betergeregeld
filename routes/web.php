@@ -405,6 +405,30 @@ Route::prefix('{locale}')
 			)->name("kernaanbod.{$__kernView}");
 		}
 
+		// Klantportaal (december 2026). Alleen Nederlands; eigen inlog met code per e-mail, los van
+		// de gewone login. Zie PortalAuth en PortalLoginController.
+		Route::prefix('/portaal')->group(function () {
+			Route::get('/', [\App\Http\Controllers\Portal\PortalLoginController::class, 'show'])->name('portal.login');
+			Route::post('/code', [\App\Http\Controllers\Portal\PortalLoginController::class, 'sendCode'])->middleware('throttle:10,1')->name('portal.send-code');
+			Route::get('/code', [\App\Http\Controllers\Portal\PortalLoginController::class, 'showCode'])->name('portal.code');
+			Route::post('/inloggen', [\App\Http\Controllers\Portal\PortalLoginController::class, 'verify'])->middleware('throttle:20,1')->name('portal.verify');
+			Route::post('/uitloggen', [\App\Http\Controllers\Portal\PortalLoginController::class, 'logout'])->name('portal.logout');
+			Route::middleware(\App\Http\Middleware\PortalAuth::class)->group(function () {
+				$p = \App\Http\Controllers\Portal\PortalController::class;
+				Route::get('/tickets', [$p, 'tickets'])->name('portal.tickets');
+				Route::get('/tickets/nieuw', [$p, 'newTicket'])->name('portal.tickets.new');
+				Route::post('/tickets', [$p, 'storeTicket'])->middleware('throttle:20,1')->name('portal.tickets.store');
+				Route::get('/tickets/{number}', [$p, 'showTicket'])->name('portal.tickets.show');
+				Route::post('/tickets/{number}/reactie', [$p, 'reply'])->middleware('throttle:30,1')->name('portal.tickets.reply');
+				Route::get('/tickets/{number}/bijlage/{id}', [$p, 'attachment'])->whereNumber('id')->name('portal.tickets.attachment');
+				Route::get('/diensten', [$p, 'services'])->name('portal.services');
+				Route::get('/facturen', [$p, 'invoices'])->name('portal.invoices');
+				Route::get('/facturen/{id}/pdf', [$p, 'invoicePdf'])->whereUuid('id')->name('portal.invoices.pdf');
+				Route::get('/gegevens', [$p, 'details'])->name('portal.details');
+				Route::post('/gegevens/collega', [$p, 'addColleague'])->middleware('throttle:10,1')->name('portal.details.colleague');
+			});
+		});
+
 		// Huisstijl december 2026: hulp op afstand (TeamViewer) en de dienstpagina Websites. Alleen NL.
 		Route::get('/hulp-op-afstand', fn (string $locale) => $locale === 'nl'
 			? view('pages.hulp-op-afstand')
