@@ -824,3 +824,11 @@ Route::prefix('{locale}')
 		// Ticketformulier (december 2026): zelfde snelheidslimiet als het contactformulier.
 		Route::post('/ticket', [\App\Http\Controllers\TicketController::class, 'store'])->middleware('throttle:contact-form')->name('tickets.store');
 	});
+
+// Bijlage van een ticket downloaden vanuit de beheeromgeving (alleen platform-admins).
+Route::get('/admin-bijlage/ticket/{id}', function (int $id) {
+	abort_unless(auth()->user()?->role === 'admin', 403);
+	$a = \App\Models\TicketAttachment::findOrFail($id);
+	abort_unless(\Illuminate\Support\Facades\Storage::disk('local')->exists($a->path), 404);
+	return \Illuminate\Support\Facades\Storage::disk('local')->download($a->path, $a->original_name);
+})->middleware(['web', 'auth'])->whereNumber('id')->name('admin.tickets.attachment');
