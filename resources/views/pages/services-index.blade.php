@@ -1,89 +1,72 @@
 @extends('layouts.app')
 
+{{-- Dienstenoverzicht, huisstijl december 2026. Bovenaan de vijf hoofddiensten (concept v2),
+     daaronder alles wat er al was: kant-en-klare producten en de dertien losse klussen uit
+     config/services_catalog.php. Er verdwijnt dus geen enkele pagina. --}}
+
 @php
 	$locale = app()->getLocale();
 	$isEn = $locale !== 'nl';
+	$hoofd = [
+		['/nl/maatwerk-webapplicatie', 'Maatwerksoftware', 'Standaardpakketten doen veel, maar zelden precies wat uw bedrijf nodig heeft. Wij bouwen webapplicaties, klantportalen en interne tools rond uw eigen werkwijze.', '/images/site/overleg.webp', 'Twee mensen bespreken een processchema'],
+		['/nl/websites', 'Websites', 'Bedrijfswebsites en webshops die snel laden, goed vindbaar zijn en aansluiten op uw systemen. Aanvragen komen direct in uw CRM en prijzen of voorraad komen uit uw eigen administratie.', null, null],
+		['/nl/api-koppelingen', 'Koppelingen en automatisering', 'Wij zorgen dat uw programma\'s gegevens uitwisselen, zodat iets maar één keer ingevoerd hoeft te worden. Webshop naar boekhouding, CRM aan agenda en e-mail, en ook oudere pakketten via een eigen tussenlaag.', null, null],
+		['/nl/slimmer-werken-met-ai', 'AI-toepassingen', 'We verwerken AI in bestaande software, op plekken waar het aantoonbaar tijd scheelt: facturen uitlezen, e-mail sorteren, offerteteksten voorbereiden. Een medewerker controleert altijd het resultaat.', null, null],
+		['/nl/backup-en-monitoring', 'Beheer, hosting en beveiliging', 'Wat we bouwen, houden we ook in de lucht: hosting, updates, back-ups, e-mailbeveiliging en controle van accounts en rechten. Ook voor bestaande websites en systemen.', '/images/site/serverkast.webp', 'Netwerkkast met gelabelde kabels'],
+	];
+	$kantEnKlaar = [
+		['/nl/klantportaal-laten-maken', 'Klantportaal laten maken', 'Informatie en acties voor uw klanten op één plek.'],
+		['/nl/processen-automatiseren', 'Processen automatiseren', 'Terugkerend werk dat vanzelf loopt.'],
+		['/nl/ai-telefoniste', 'AI Telefoniste', 'Neemt 24/7 de telefoon op, beantwoordt vragen en verbindt door.'],
+		['/' . $locale . '/accessguard', 'AccessGuard', 'Overzicht van wie waar toegang toe heeft in Microsoft 365.'],
+		['/nl/backup-check', 'Gratis backup-check', 'We kijken of uw back-ups echt terug te zetten zijn.'],
+		['/' . $locale . '/tools', 'Gratis tools', 'IBAN, btw, postcode, pdf en meer.'],
+	];
 @endphp
 
-@section('title', ($isEn ? 'All services' : 'Alle diensten') . ', Beter Geregeld ICT')
-@section('description', $isEn ? 'Overview of all services: custom websites, portals, integrations, security, performance and optimisation.' : 'Overzicht van alle diensten: maatwerk websites, portals, koppelingen, beveiliging, performance en optimalisatie.')
+@section('title', 'Diensten | Beter Geregeld ICT')
+@section('description', 'Maatwerksoftware, websites, koppelingen, AI-toepassingen en beheer. Plus losse klussen zoals e-mailbeveiliging, cookiemelding en website versnellen.')
 
 @section('content')
 
-<section class="section-dark relative overflow-hidden">
-	<div class="absolute inset-0 grid-pattern opacity-40"></div>
-	<div class="relative max-w-[1400px] mx-auto px-6 py-20">
-		<nav class="text-sm text-[color:var(--color-on-dark-soft)] mb-6 flex items-center gap-2">
-			<a href="{{ route('home') }}" class="hover:text-white">{{ __('Home') }}</a>
-			<span class="opacity-40">/</span>
-			<span class="text-[color:var(--color-on-dark-muted)]">{{ $isEn ? 'Services' : 'Diensten' }}</span>
-		</nav>
-		<span class="pill pill-dark mb-5">{{ $isEn ? 'Service catalog' : 'Dienstcatalogus' }}</span>
-		<h1 class="display-1 mb-5">{{ $isEn ? 'Thirteen practical services.' : 'Dertien praktische diensten.' }}</h1>
-		<p class="text-lg text-[color:var(--color-on-dark-muted)] leading-relaxed max-w-2xl">
-			{{ $isEn
-				? 'Practical help for websites, portals, integrations, security, performance and optimisation.'
-				: 'Praktische hulp voor websites, portals, koppelingen, beveiliging, performance en optimalisatie.' }}
-		</p>
-	</div>
-</section>
+<div class="bg2-kruimel"><div class="bg2-wrap"><a href="{{ route('home') }}">Home</a> &gt; Diensten</div></div>
 
-<section class="py-20">
-	<div class="max-w-[1400px] mx-auto px-6">
-		{{-- Uitgelicht boven de catalogus: de AI-dienst heeft een eigen pagina omdat
-		     hij niet in het sjabloon van een catalogusdienst past. --}}
-		{{-- Achtergrond inline: .card zet zelf een witte achtergrond en wint van een
-		     losse bg-utility, waardoor het uitgelichte blok niet opviel. --}}
-		<a href="/{{ $locale }}/slimmer-werken-met-ai" class="card card-accent group block mb-8" style="background: var(--color-accent-soft)">
-			<div class="flex flex-wrap items-center justify-between gap-6">
-				<div class="max-w-2xl">
-					<span class="pill pill-ink text-[10px] mb-3">{{ $isEn ? 'Featured' : 'Uitgelicht' }} · {{ $isEn ? 'AI & automation' : 'AI & automatisering' }}</span>
-					<h2 class="display-3 mb-2">{{ $isEn ? 'Working smarter with AI' : 'Slimmer werken met AI' }}</h2>
-					<p class="text-[color:var(--color-ink-muted)] leading-relaxed">
-						{{ $isEn
-							? 'Less manual work, more overview, more capacity. We map your process and show where automation and AI genuinely save time.'
-							: 'Minder handwerk, meer overzicht, meer capaciteit. Wij brengen uw proces in kaart en laten zien waar automatisering en AI daadwerkelijk tijd besparen.' }}
-					</p>
+<section class="bg2-sectie">
+	<div class="bg2-wrap bg2-twee">
+		@include('partials.site-dienstmenu', ['actief' => '/nl/diensten'])
+		<div class="bg2-breed bg2-kader bg2-kader-ruim bg2-artikel">
+			<h1 class="bg2-h1" style="font-size:34px">Diensten</h1>
+			<p>Elk project begint bij een proces dat beter kan. Hieronder leest u waarmee we bedrijven helpen. Twijfelt u welke dienst bij uw vraag past? Neem dan gerust <a href="/{{ $locale }}/contact">contact</a> op.</p>
+
+			@foreach ($hoofd as [$href, $titel, $tekst, $img, $alt])
+				<div style="border-top:1px solid #DAD7D0;padding-top:20px;margin-top:20px;overflow:hidden">
+					@if ($img)
+						<img src="{{ $img }}" alt="{{ $alt }}" width="300" height="200" loading="lazy" class="bg2-zweef">
+					@endif
+					<h2 style="margin-top:0">{{ $titel }}</h2>
+					<p>{{ $tekst }}</p>
+					<p><a href="{{ $href }}" class="bg2-sterk">Meer over {{ $titel === 'AI-toepassingen' ? $titel : mb_strtolower($titel) }}</a></p>
 				</div>
-				<span class="btn-accent shrink-0">
-					{{ $isEn ? 'Read more' : 'Lees meer' }}
-					<svg class="w-4 h-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-				</span>
+			@endforeach
+
+			<h2 style="border-top:1px solid #DAD7D0;padding-top:24px;margin-top:28px">Kant-en-klaar en gratis</h2>
+			<div class="bg2-dienstlijst" style="border-top:0">
+				@foreach ($kantEnKlaar as [$href, $titel, $tekst])
+					<a href="{{ $href }}"><span class="bg2-dienst-titel">{{ $titel }}</span><span>{{ $tekst }}</span></a>
+				@endforeach
 			</div>
-		</a>
 
-		{{-- Kernaanbod (11-09-2026): eigen pagina's, alleen Nederlands, dus altijd /nl. --}}
-		<h2 class="font-bold text-lg mb-4">{{ $isEn ? 'What we build' : 'Wat we bouwen' }}</h2>
-		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
-			@foreach ([
-				['/nl/ai-telefoniste',           $isEn ? 'AI receptionist' : 'AI Telefoniste',                 $isEn ? 'Answers the phone, answers questions, transfers and reports.' : 'Neemt op, beantwoordt vragen, verbindt door en stuurt een verslag.'],
-				['/nl/maatwerk-webapplicatie',   $isEn ? 'Custom web application' : 'Maatwerk webapplicatie',  $isEn ? 'Software built around how you work.' : 'Software gebouwd rond hoe u werkt.'],
-				['/nl/klantportaal-laten-maken', $isEn ? 'Client portal' : 'Klantportaal',                     $isEn ? 'Clients see status, documents and invoices themselves.' : 'Klanten zien zelf status, documenten en facturen.'],
-				['/nl/api-koppelingen',          $isEn ? 'API integrations' : 'API-koppelingen',                $isEn ? 'Enter data once, correct everywhere.' : 'Gegevens één keer invoeren, overal kloppen.'],
-				['/nl/processen-automatiseren',  $isEn ? 'Process automation' : 'Processen automatiseren',      $isEn ? 'Reminders, follow-up and checks that run by themselves.' : 'Herinneringen, opvolging en controles die vanzelf lopen.'],
-				['/nl/backup-en-monitoring',     $isEn ? 'Backup & monitoring' : 'Backup en monitoring',           $isEn ? 'Backups that are checked daily, servers that are watched.' : 'Backups die dagelijks gecontroleerd worden, servers die bewaakt worden.'],
-			] as [$href, $titel, $sub])
-				<a href="{{ $href }}" class="card card-accent group block">
-					<h3 class="font-bold text-lg mb-2 leading-tight">{{ $titel }}</h3>
-					<p class="text-sm text-[color:var(--color-ink-muted)] leading-relaxed">{{ $sub }}</p>
-				</a>
-			@endforeach
-		</div>
-
-		<h2 class="font-bold text-lg mb-4">{{ $isEn ? 'Practical services' : 'Praktische diensten' }}</h2>
-		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-			@foreach ($services as $slug => $s)
-				<a href="/{{ $locale }}/diensten/{{ $slug }}" class="card card-accent group block">
-					<div class="flex items-center justify-between mb-4">
-						<span class="pill pill-ink text-[10px]">{{ $s['badge'] }}</span>
-						<svg class="w-4 h-4 text-[color:var(--color-ink-soft)] group-hover:text-[color:var(--color-accent)] group-hover:translate-x-0.5 transition" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-					</div>
-					<h3 class="font-bold text-lg mb-2 leading-tight">{{ $isEn ? $s['h1_en'] : $s['h1_nl'] }}</h3>
-					<p class="text-sm text-[color:var(--color-ink-muted)] leading-relaxed line-clamp-3">{{ $isEn ? $s['lead_en'] : $s['lead_nl'] }}</p>
-				</a>
-			@endforeach
+			<h2 style="margin-top:28px">Losse klussen</h2>
+			<p>Kleinere opdrachten met een vaste aanpak, ook als u verder geen klant bent.</p>
+			<div class="bg2-dienstlijst" style="border-top:0">
+				@foreach ($services as $slug => $s)
+					<a href="/{{ $locale }}/diensten/{{ $slug }}"><span class="bg2-dienst-titel">{{ $isEn ? $s['h1_en'] : $s['h1_nl'] }}</span><span>{{ \Illuminate\Support\Str::limit($isEn ? $s['lead_en'] : $s['lead_nl'], 150) }}</span></a>
+				@endforeach
+			</div>
 		</div>
 	</div>
 </section>
+
+@include('partials.site-contactblok')
 
 @endsection

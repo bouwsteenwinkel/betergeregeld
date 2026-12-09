@@ -1,78 +1,61 @@
 @extends('layouts.app')
 
+{{-- Algemene voorwaarden, huisstijl december 2026. Tekst uit het websiteconcept v2, gebaseerd op de eerdere
+     versie van deze pagina en aangevuld met tickets, het klantportaal en hulp op afstand.
+     Bedrijfsgegevens en datum komen uit config/legal.php. --}}
+
 @php
-	$l  = (array) config('legal', []);
-	$op = $l['operator'] ?? 'Betergeregeld ICT';
+	$l = (array) config('legal', []);
 @endphp
 
 @section('title', 'Algemene voorwaarden | Beter Geregeld ICT')
-@section('description', 'De algemene voorwaarden van ' . $op . '.')
+@section('description', 'De algemene voorwaarden van Beter Geregeld ICT (Steenbouw B.V.).')
 @section('robots', 'noindex,follow')
 
-@include('pages.legal._prose-head')
-
 @section('content')
-<section class="section-dark relative overflow-hidden">
-	<div class="absolute inset-0 grid-pattern opacity-40"></div>
-	<div class="relative max-w-[1100px] mx-auto px-6 py-16">
-		<nav class="text-sm text-[color:var(--color-on-dark-soft)] mb-5 flex items-center gap-2">
-			<a href="{{ route('home') }}" class="hover:text-white">Home</a>
-			<span class="opacity-40">/</span>
-			<span class="text-[color:var(--color-on-dark-muted)]">Algemene voorwaarden</span>
-		</nav>
-		<span class="pill pill-dark mb-4">Juridisch</span>
-		<h1 class="display-1 mb-3">Algemene voorwaarden</h1>
-		<p class="text-[color:var(--color-on-dark-muted)]">Laatst bijgewerkt: {{ $l['updated'] ?? '' }}</p>
+
+<div class="bg2-kruimel"><div class="bg2-wrap"><a href="{{ route('home') }}">Home</a> &gt; Algemene voorwaarden</div></div>
+
+<section class="bg2-sectie">
+	<div class="bg2-wrap bg2-twee">
+		@include('pages.legal._zijmenu', ['actief' => 'legal.terms'])
+		<article class="bg2-breed bg2-kader bg2-kader-ruim bg2-artikel" style="max-width:820px">
+			<h1 class="bg2-h1" style="font-size:34px;margin-bottom:6px">Algemene voorwaarden</h1>
+			<p class="bg2-klein" style="margin-bottom:24px">Laatst bijgewerkt: {{ $l['updated'] ?? '' }}</p>
+<p>Deze algemene voorwaarden gelden voor alle aanbiedingen, diensten en overeenkomsten van Steenbouw B.V., handelend onder de naam Beter Geregeld ICT (KvK 88321703).</p>
+<a href="/downloads/Algemene-voorwaarden-Beter-Geregeld-ICT.pdf" download="Algemene-voorwaarden-Beter-Geregeld-ICT.pdf" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;margin:0 0 8px;border:1px solid #245563;color:#245563;font-weight:600;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg>Download als pdf (44 kB)</a>
+<h2>1. Definities</h2>
+<p>Onder "wij" en "ons" verstaan we Steenbouw B.V., handelend onder de naam Beter Geregeld ICT. Onder "klant" verstaan we de ondernemer met wie wij een overeenkomst sluiten. Onder "diensten" verstaan we het ontwikkelen en onderhouden van software, websites, webshops, klantportalen, koppelingen, automatisering en aanverwante diensten zoals hosting en beheer.</p>
+<h2>2. Toepasselijkheid</h2>
+<p>Deze voorwaarden gelden voor elk aanbod en elke overeenkomst. Afwijkingen gelden alleen als we die schriftelijk hebben bevestigd. Voorwaarden van de klant wijzen we uitdrukkelijk van de hand.</p>
+<h2>3. Aanbod</h2>
+<p>Ons aanbod is vrijblijvend, tenzij anders vermeld. Kennelijke vergissingen of fouten binden ons niet.</p>
+<h2>4. Offertes en totstandkoming</h2>
+<p>U ontvangt een offerte met een duidelijke prijs. De overeenkomst komt tot stand zodra u de offerte schriftelijk of digitaal accepteert.</p>
+<h2>5. Prijzen en betaling</h2>
+<p>Prijzen zijn exclusief btw, tenzij anders vermeld. De prijs in de offerte is de prijs die u betaalt. Facturen betaalt u binnen de termijn die op de factuur staat. Een abonnement blijft actief zolang het loopt.</p>
+<h2>6. Uitvoering en oplevering</h2>
+<p>We voeren de opdracht naar beste inzicht en vermogen uit. Opgegeven termijnen zijn een indicatie en geen fatale termijnen. We stemmen het resultaat met u af voordat het live gaat.</p>
+<h2>7. Medewerking van de klant</h2>
+<p>U levert tijdig de informatie en materialen aan die we nodig hebben, zoals teksten, beelden en toegang tot systemen, en u zorgt dat u die mag gebruiken. Vertraging in aanlevering kan de oplevering vertragen.</p>
+<h2>8. Duur en opzegging</h2>
+<p>Doorlopende diensten, zoals hosting, onderhoud en abonnementen, gaan we aan voor onbepaalde tijd. Ze zijn maandelijks opzegbaar, tenzij schriftelijk anders is afgesproken.</p>
+<h2>9. Intellectueel eigendom</h2>
+<p>De broncode en de onderliggende systemen van wat wij ontwikkelen blijven eigendom van Beter Geregeld ICT, tenzij schriftelijk anders is afgesproken. Zolang u aan uw betalingsverplichtingen voldoet, mag u het opgeleverde werk gebruiken voor uw onderneming. Content die u zelf aanlevert, blijft van u.</p>
+<h2>10. Aansprakelijkheid</h2>
+<p>Onze aansprakelijkheid is beperkt tot het bedrag dat voor de betreffende opdracht is betaald, of bij een abonnement tot het bedrag over de voorgaande drie maanden. We zijn niet aansprakelijk voor indirecte schade, zoals gederfde omzet of gevolgschade. Deze beperking geldt niet bij opzet of bewuste roekeloosheid.</p>
+<h2>11. Overmacht</h2>
+<p>Bij overmacht, zoals storingen bij leveranciers of uitval van internet, mogen we onze verplichtingen opschorten zolang de overmacht duurt, zonder dat we schadevergoeding verschuldigd zijn.</p>
+<h2>12. Verwerking van persoonsgegevens</h2>
+<p>Verwerken we bij de uitvoering persoonsgegevens namens u, dan leggen we de afspraken daarover vast in een verwerkersovereenkomst.</p>
+<h2>13. Klachten</h2>
+<p>Bent u ergens niet tevreden over? Laat het ons binnen een redelijke termijn weten, dan zoeken we samen naar een oplossing.</p>
+<h2>14. Wijzigingen</h2>
+<p>We kunnen deze voorwaarden aanpassen. De meest recente versie staat altijd op deze pagina en geldt voor nieuwe overeenkomsten.</p>
+<h2>15. Toepasselijk recht</h2>
+<p>Op onze overeenkomsten is Nederlands recht van toepassing. Geschillen leggen we voor aan de bevoegde rechter in het arrondissement waar wij gevestigd zijn.</p>
+		</article>
 	</div>
 </section>
 
-<section class="py-16">
-	<div class="legal-prose px-6">
-		<p>Deze algemene voorwaarden zijn van toepassing op alle aanbiedingen, diensten en overeenkomsten van <strong>{{ $op }}</strong>@if (!empty($l['kvk'])) (KvK {{ $l['kvk'] }})@endif.</p>
-
-		<h2>1. Definities</h2>
-		<p>Onder "wij"/"ons" verstaan we {{ $op }}. Onder "klant" verstaan we de ondernemer met wie wij een overeenkomst aangaan. Onder "diensten" verstaan we het maken en onderhouden van websites, webshops, klantenportalen, automatisering en aanverwante online oplossingen.</p>
-
-		<h2>2. Toepasselijkheid</h2>
-		<p>Deze voorwaarden gelden voor elk aanbod en elke overeenkomst. Afwijkingen gelden alleen als we die schriftelijk hebben bevestigd. Eventuele voorwaarden van de klant wijzen we uitdrukkelijk van de hand.</p>
-
-		<h2>3. Aanbod</h2>
-		<p>Al ons aanbod is vrijblijvend tenzij anders vermeld. Kennelijke vergissingen of fouten binden ons niet.</p>
-
-		<h2>4. Offertes en totstandkoming</h2>
-		<p>Je ontvangt een duidelijke offerte met een vaste prijs. De overeenkomst komt tot stand zodra je de offerte (schriftelijk of digitaal) akkoord geeft.</p>
-
-		<h2>5. Prijzen en betaling</h2>
-		<p>Prijzen zijn exclusief btw, tenzij anders vermeld. De op de offerte genoemde prijs is de prijs die je betaalt — geen verrassingen achteraf. Facturen voldoe je binnen de op de factuur genoemde termijn. Bij een abonnement (per maand) blijft de dienst actief zolang het abonnement loopt.</p>
-
-		<h2>6. Uitvoering en oplevering</h2>
-		<p>We voeren de opdracht naar beste inzicht en vermogen uit. Opgegeven termijnen zijn indicatief en geen fatale termijnen. We stemmen het resultaat met je af voordat het live gaat.</p>
-
-		<h2>7. Medewerking van de klant</h2>
-		<p>Voor een goede uitvoering lever je tijdig de benodigde informatie en materialen aan (zoals teksten, foto's en logo's) en zorg je dat je gerechtigd bent die te gebruiken. Vertraging in aanlevering kan de oplevering vertragen.</p>
-
-		<h2>8. Duur en opzegging</h2>
-		<p>Doorlopende diensten (zoals hosting, onderhoud en abonnementen) worden aangegaan voor onbepaalde tijd en zijn maandelijks opzegbaar, tenzij schriftelijk anders overeengekomen. Geen lange contracten.</p>
-
-		<h2>9. Intellectueel eigendom</h2>
-		<p>Zolang je aan je betalingsverplichtingen voldoet, mag je het opgeleverde werk gebruiken voor je onderneming. Door jou aangeleverde content blijft van jou. Onderliggende systemen, sjablonen en broncomponenten blijven ons eigendom of dat van onze leveranciers.</p>
-
-		<h2>10. Aansprakelijkheid</h2>
-		<p>Onze aansprakelijkheid is beperkt tot het bedrag dat voor de betreffende opdracht (of in de voorgaande drie maanden bij een abonnement) is betaald. We zijn niet aansprakelijk voor indirecte schade, zoals gederfde omzet of gevolgschade. Deze beperking geldt niet bij opzet of bewuste roekeloosheid van onze kant.</p>
-
-		<h2>11. Overmacht</h2>
-		<p>Bij overmacht (zoals storingen bij leveranciers of uitval van internet) mogen we onze verplichtingen opschorten zolang de overmacht duurt, zonder tot schadevergoeding gehouden te zijn.</p>
-
-		<h2>12. Klachten</h2>
-		<p>Ben je ergens niet tevreden over? Laat het ons binnen redelijke termijn weten, dan zoeken we samen naar een oplossing. Je kunt ons bereiken via de gegevens in ons <a href="{{ route('legal.privacy') }}">privacybeleid</a>.</p>
-
-		<h2>13. Wijzigingen</h2>
-		<p>We kunnen deze voorwaarden aanpassen. De meest recente versie staat altijd op deze pagina en geldt voor nieuwe overeenkomsten.</p>
-
-		<h2>14. Toepasselijk recht</h2>
-		<p>Op onze overeenkomsten is Nederlands recht van toepassing. Geschillen leggen we voor aan de bevoegde rechter in het arrondissement van onze vestiging.</p>
-
-		<p style="margin-top:2rem"><a href="{{ route('contact') }}" class="btn btn-primary">Neem contact op</a></p>
-	</div>
-</section>
 @endsection

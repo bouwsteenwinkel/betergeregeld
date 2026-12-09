@@ -405,6 +405,16 @@ Route::prefix('{locale}')
 			)->name("kernaanbod.{$__kernView}");
 		}
 
+		// Huisstijl december 2026: hulp op afstand (TeamViewer) en de dienstpagina Websites. Alleen NL.
+		Route::get('/hulp-op-afstand', fn (string $locale) => $locale === 'nl'
+			? view('pages.hulp-op-afstand')
+			: redirect('/nl/hulp-op-afstand', 301)
+		)->name('hulp-op-afstand');
+		Route::get('/websites', fn (string $locale) => $locale === 'nl'
+			? view('pages.websites')
+			: redirect('/nl/websites', 301)
+		)->name('websites');
+
 		// Gratis backup-check (15-09-2026): instapaanbod, post naar contact.store met topic=backup-check.
 		Route::get('/backup-check', fn (string $locale) => $locale === 'nl'
 			? view('pages.backup-check')

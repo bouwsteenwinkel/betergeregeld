@@ -1,79 +1,70 @@
 @extends('layouts.app')
 
+{{-- Privacyverklaring, huisstijl december 2026. Tekst uit het websiteconcept v2, gebaseerd op de eerdere
+     versie van deze pagina en aangevuld met tickets, het klantportaal en hulp op afstand.
+     Bedrijfsgegevens en datum komen uit config/legal.php. --}}
+
 @php
-	$l    = (array) config('legal', []);
-	$op   = $l['operator'] ?? 'Betergeregeld ICT';
-	$mail = $l['email'] ?? null;
-	$tel  = $l['phone'] ?? null;
-
-	$details = [];
-	if (! empty($l['legal_name'])) $details[] = 'statutaire naam ' . $l['legal_name'];
-	if (! empty($l['address']))    $details[] = 'gevestigd te ' . $l['address'];
-	if (! empty($l['kvk']))        $details[] = 'KvK ' . $l['kvk'];
-	$detailStr = $details ? ' (' . implode(', ', $details) . ')' : '';
-
-	$mailLink = $mail ? '<a href="mailto:' . e($mail) . '">' . e($mail) . '</a>' : '';
-	$reach    = trim($mailLink . ($tel ? ($mailLink ? ' of ' : '') . e($tel) : ''));
+	$l = (array) config('legal', []);
 @endphp
 
-@section('title', 'Privacybeleid | Beter Geregeld ICT')
-@section('description', 'Hoe ' . $op . ' omgaat met je persoonsgegevens.')
+@section('title', 'Privacyverklaring | Beter Geregeld ICT')
+@section('description', 'Hoe Beter Geregeld ICT omgaat met uw persoonsgegevens: welke gegevens, waarom, hoe lang en uw rechten.')
 @section('robots', 'noindex,follow')
 
-@include('pages.legal._prose-head')
-
 @section('content')
-<section class="section-dark relative overflow-hidden">
-	<div class="absolute inset-0 grid-pattern opacity-40"></div>
-	<div class="relative max-w-[1100px] mx-auto px-6 py-16">
-		<nav class="text-sm text-[color:var(--color-on-dark-soft)] mb-5 flex items-center gap-2">
-			<a href="{{ route('home') }}" class="hover:text-white">Home</a>
-			<span class="opacity-40">/</span>
-			<span class="text-[color:var(--color-on-dark-muted)]">Privacybeleid</span>
-		</nav>
-		<span class="pill pill-dark mb-4">Juridisch</span>
-		<h1 class="display-1 mb-3">Privacybeleid</h1>
-		<p class="text-[color:var(--color-on-dark-muted)]">Laatst bijgewerkt: {{ $l['updated'] ?? '' }}</p>
+
+<div class="bg2-kruimel"><div class="bg2-wrap"><a href="{{ route('home') }}">Home</a> &gt; Privacyverklaring</div></div>
+
+<section class="bg2-sectie">
+	<div class="bg2-wrap bg2-twee">
+		@include('pages.legal._zijmenu', ['actief' => 'legal.privacy'])
+		<article class="bg2-breed bg2-kader bg2-kader-ruim bg2-artikel" style="max-width:820px">
+			<h1 class="bg2-h1" style="font-size:34px;margin-bottom:6px">Privacyverklaring</h1>
+			<p class="bg2-klein" style="margin-bottom:24px">Laatst bijgewerkt: {{ $l['updated'] ?? '' }}</p>
+<p>Beter Geregeld ICT gaat zorgvuldig om met uw persoonsgegevens, in lijn met de Algemene Verordening Gegevensbescherming (AVG). Hieronder leest u welke gegevens we verwerken, waarom we dat doen, hoe lang we ze bewaren en welke rechten u heeft.</p>
+
+<h2>1. Wie is verantwoordelijk?</h2>
+<p>Steenbouw B.V., handelend onder de naam Beter Geregeld ICT, gevestigd aan de T.B. Huurmanlaan 5, 1403 SL Bussum (KvK 88321703), is verantwoordelijk voor de verwerking van uw gegevens. U bereikt ons via <a href="mailto:info@betergeregeld.com">info@betergeregeld.com</a> of 088 254 5101.</p>
+
+<h2>2. Welke gegevens verwerken we en waarom?</h2>
+<p>Contact en offertes</p>
+<p>Als u een bericht of offerteaanvraag stuurt, verwerken we uw naam, bedrijfsnaam, e-mailadres, telefoonnummer en uw bericht. We gebruiken die om uw vraag te beantwoorden en een voorstel te maken. Grondslag: de voorbereiding van een overeenkomst.</p>
+<p>Tickets en support</p>
+<p>Bij een ticket verwerken we uw contactgegevens, de omschrijving van de melding en eventuele bijlagen en schermafbeeldingen. Stuur in een bijlage alleen mee wat nodig is om het probleem op te lossen. Grondslag: de uitvoering van onze overeenkomst met u.</p>
+<p>Klantportaal</p>
+<p>Voor het klantportaal verwerken we de e-mailadressen en namen van de contactpersonen met toegang, de inlogcodes die we per e-mail sturen en een logboek van inlogpogingen. Dat logboek gebruiken we om misbruik te voorkomen. Grondslag: de uitvoering van de overeenkomst en ons gerechtvaardigd belang bij een veilig portaal.</p>
+<p>Hulp op afstand</p>
+<p>Voor hulp op afstand gebruiken we TeamViewer. Tijdens een sessie ziet onze medewerker uw scherm. TeamViewer verwerkt daarvoor verbindingsgegevens, zoals het TeamViewer-ID, het IP-adres en het tijdstip van de sessie. We nemen sessies niet op. Een sessie start alleen als u het programma zelf opent en uw ID en wachtwoord doorgeeft.</p>
+<p>Facturatie</p>
+<p>Voor facturen verwerken we bedrijfs- en factuurgegevens. Grondslag: de uitvoering van de overeenkomst en onze wettelijke administratieplicht.</p>
+<p>Websitebezoek</p>
+<p>Bij een bezoek aan de website worden technische gegevens verwerkt, zoals uw IP-adres, browser en de pagina's die u bekijkt. Dat is nodig om de site veilig en goed te laten werken. Analytische cookies plaatsen we alleen met uw toestemming; zie de <a href="{{ route('legal.cookies') }}">cookieverklaring</a>.</p>
+
+<h2>3. Gegevens die wij voor klanten beheren</h2>
+<p>Voor sommige klanten bouwen, hosten of beheren we software en websites waarin zij zelf persoonsgegevens opslaan, bijvoorbeeld van hun eigen klanten. Dan zijn wij verwerker en is de klant verantwoordelijk. Daarover maken we afspraken in een verwerkersovereenkomst. Deze privacyverklaring gaat over de gegevens waarvoor wij zelf verantwoordelijk zijn.</p>
+
+<h2>4. Hoe lang bewaren we uw gegevens?</h2>
+<ul>
+<li>Aanvragen die niet tot een opdracht leiden: maximaal 12 maanden.</li>
+<li>Tickets en correspondentie: zolang u klant bent en daarna maximaal 2 jaar.</li>
+<li>Toegang tot het klantportaal: tot de toegang wordt ingetrokken. Inlogcodes vervallen na 15 minuten.</li>
+<li>Facturen en administratie: 7 jaar, zoals de wet voorschrijft.</li>
+</ul>
+
+<h2>5. Met wie delen we gegevens?</h2>
+<p>We verkopen uw gegevens nooit. We werken wel met dienstverleners die gegevens voor ons verwerken: onze hostingpartij, de partij die onze e-mail verstuurt, TeamViewer voor hulp op afstand en ons boekhoudpakket. Met hen sluiten we verwerkersafspraken. Gegevens die buiten de Europese Economische Ruimte worden verwerkt, zijn beschermd met de waarborgen die de AVG voorschrijft. We verstrekken gegevens alleen aan anderen als de wet ons daartoe verplicht.</p>
+
+<h2>6. Beveiliging</h2>
+<p>We beveiligen uw gegevens met passende technische en organisatorische maatregelen, waaronder versleutelde verbindingen en toegang alleen voor medewerkers die de gegevens nodig hebben.</p>
+
+<h2>7. Uw rechten</h2>
+<p>U heeft het recht om uw gegevens in te zien, te laten corrigeren of verwijderen, de verwerking te beperken, bezwaar te maken en uw gegevens over te laten dragen. Een gegeven toestemming kunt u altijd intrekken. Stuur uw verzoek naar <a href="mailto:info@betergeregeld.com">info@betergeregeld.com</a>; we reageren binnen een maand. Bent u het niet eens met hoe we met uw gegevens omgaan? Dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+
+<h2>8. Wijzigingen</h2>
+<p>We passen deze verklaring aan als onze werkwijze verandert. De meest recente versie staat altijd op deze pagina.</p>
+		</article>
 	</div>
 </section>
 
-<section class="py-16">
-	<div class="legal-prose px-6">
-		<p>Deze website wordt geëxploiteerd door <strong>{{ $op }}</strong>. Wij hechten veel waarde aan je privacy en gaan zorgvuldig om met je persoonsgegevens, in lijn met de Algemene Verordening Gegevensbescherming (AVG). In dit beleid lees je welke gegevens we verwerken, waarom en wat je rechten zijn.</p>
-
-		<h2>1. Wie is verantwoordelijk?</h2>
-		<p>{{ $op }}{{ $detailStr }} is de verwerkingsverantwoordelijke.@if ($reach) Bereikbaar via {!! $reach !!}.@endif</p>
-
-		<h2>2. Welke gegevens verwerken we?</h2>
-		<p>Wanneer je contact of een aanvraag doet via het formulier, verwerken we de gegevens die je zelf invult: je naam, bedrijfsnaam, e-mailadres, telefoonnummer, plaats en een eventueel bericht. Daarnaast verwerken we welke dienst je aanklikte, zodat we je gericht kunnen helpen.</p>
-		<p>Als je onze website bezoekt, worden daarnaast automatisch technische gegevens verwerkt, zoals je IP-adres, browser- en apparaattype en de pagina's die je bekijkt. Dit gebeurt deels via cookies (zie ons <a href="{{ route('legal.cookies') }}">cookiebeleid</a>).</p>
-
-		<h2>3. Waarvoor en op welke grondslag?</h2>
-		<ul>
-			<li><strong>Contact opnemen en een offerte maken</strong> — om je aanvraag te beantwoorden en onze dienst te leveren. Grondslag: uitvoering van (de aanloop naar) een overeenkomst.</li>
-			<li><strong>Verbeteren en beveiligen van de website</strong> — om de site goed te laten werken en misbruik te voorkomen. Grondslag: gerechtvaardigd belang.</li>
-			<li><strong>Analyse (indien geplaatst)</strong> — om te begrijpen hoe de site gebruikt wordt. Grondslag: jouw toestemming (via de cookiemelding).</li>
-		</ul>
-
-		<h2>4. Hoe lang bewaren we je gegevens?</h2>
-		<p>We bewaren je gegevens niet langer dan nodig. Aanvragen die niet tot een klant leiden bewaren we maximaal 12 maanden. Word je klant, dan gelden de wettelijke bewaartermijnen (o.a. 7 jaar voor de administratie). Daarna verwijderen we je gegevens of maken we ze anoniem.</p>
-
-		<h2>5. Delen met anderen</h2>
-		<p>We verkopen je gegevens nooit. We schakelen wel dienstverleners in die namens ons gegevens verwerken (verwerkers), zoals onze hostingpartij en de partij die onze e-mail verstuurt. Met hen maken we verwerkersafspraken. We verstrekken gegevens alleen aan derden als dat wettelijk verplicht is.</p>
-
-		<h2>6. Cookies</h2>
-		<p>We gebruiken functionele cookies (nodig om de site te laten werken) en, met je toestemming, analytische cookies. Meer hierover lees je in ons <a href="{{ route('legal.cookies') }}">cookiebeleid</a>.</p>
-
-		<h2>7. Beveiliging</h2>
-		<p>We nemen passende technische en organisatorische maatregelen om je gegevens te beschermen, waaronder een beveiligde (https-)verbinding en toegang alleen voor wie dat nodig heeft.</p>
-
-		<h2>8. Jouw rechten</h2>
-		<p>Je hebt het recht om je gegevens in te zien, te laten corrigeren of verwijderen, de verwerking te beperken, bezwaar te maken en je gegevens over te laten dragen. Ook kun je een gegeven toestemming altijd intrekken. Stuur je verzoek naar {!! $mailLink ?: 'ons contactadres' !!}. Ben je het ergens niet mee eens? Dan kun je een klacht indienen bij de <a href="{{ $l['ap_url'] ?? 'https://www.autoriteitpersoonsgegevens.nl' }}" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
-
-		<h2>9. Wijzigingen</h2>
-		<p>We kunnen dit privacybeleid van tijd tot tijd aanpassen. De meest recente versie staat altijd op deze pagina.</p>
-
-		<p style="margin-top:2rem"><a href="{{ route('contact') }}" class="btn btn-primary">Neem contact op</a></p>
-	</div>
-</section>
 @endsection

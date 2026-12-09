@@ -350,3 +350,30 @@ body { font-size: 17px; line-height: 1.55; }
 @media (max-width: 640px) { .bg2-tabs { padding: 0 12px; } .bg2-tab { padding: 0 10px; font-size: 15px; } }
 .bg2-fout { border: 1px solid #D9A9A0; background: #FBEDEA; color: #6B2A1F; padding: 12px 16px; margin-bottom: 18px; font-size: 16px; }
 .bg2-klein { font-size: 14px; color: #5A6670; }
+.bg2-kort { width: 100%; border-collapse: collapse; font-size: 16px; }
+.bg2-kort td { padding: 8px 16px; border-top: 1px solid #DAD7D0; vertical-align: top; }
+.bg2-kort td:first-child { color: #5A6670; width: 40%; }
+.bg2-uitgelicht { background: #fff; border: 1px solid #DAD7D0; display: flex; flex-wrap: wrap; gap: 28px; padding: 24px; margin-bottom: 24px; align-items: flex-start; }
+.bg2-uitgelicht > img { width: 280px; height: 280px; object-fit: cover; object-position: center 30%; flex: 0 0 auto; max-width: 100%; }
+.bg2-uitgelicht > div { flex: 1 1 360px; min-width: 0; }
+.bg2-naam { font-size: 20px; font-weight: 700; color: #1C2733; }
+.bg2-rol { color: #245563; font-weight: 600; margin-bottom: 8px; }
+.bg2-teamraster { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.bg2-teamlid { background: #fff; border: 1px solid #DAD7D0; padding: 16px; display: flex; gap: 16px; align-items: flex-start; }
+.bg2-teamlid p { margin: 4px 0 0; color: #3E4A54; font-size: 16px; }
+.bg2-initialen { flex: 0 0 110px; width: 110px; height: 130px; background: #E2E0DA; color: #5A6670; display: grid; place-items: center; font-size: 40px; font-weight: 700; }
+@media (max-width: 480px) { .bg2-initialen { flex-basis: 72px; width: 72px; height: 86px; font-size: 28px; } }
+.bg2-vraag { border-top: 1px solid #DAD7D0; padding: 12px 0; }
+.bg2-vraag:last-of-type { border-bottom: 1px solid #DAD7D0; }
+.bg2-vraag summary { cursor: pointer; font-weight: 600; color: #1C2733; }
+.bg2-vraag p { margin: 8px 0 0; }
+.bg2-zweef { float: right; width: 300px; aspect-ratio: 3 / 2; object-fit: cover; margin: 4px 0 12px 24px; }
+@media (max-width: 640px) { .bg2-zweef { float: none; width: 100%; margin: 0 0 12px; } }
+
+/* Bestaande pagina's (kernaanbod, tools, AI) in de nieuwe huisstijl: geen rasterpatroon, en
+   op donkere vlakken een lichtere petrol zodat accentwoorden en knoppen leesbaar blijven. */
+.grid-pattern { display: none; }
+.section-dark .accent-word { color: #9CC6CF; }
+.section-dark .btn-accent { background: #fff; color: #1C2733; }
+.section-dark .btn-accent:hover { background: #DCE7EA; }
+.display-1, .display-2, .display-3 { font-weight: 700; letter-spacing: -0.01em; }
