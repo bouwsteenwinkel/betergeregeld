@@ -17,6 +17,11 @@
 <div class="bg2-kruimel"><div class="bg2-wrap">Klantportaal &gt; {{ $c->client->name }}</div></div>
 <section class="bg2-sectie">
 	<div class="bg2-wrap bg2-twee">
+		<nav class="bg2-portaal-tabs" aria-label="Klantportaal (mobiel)">
+			@foreach ($items as [$key, $href, $label])
+				<a href="{{ $href }}" @class(['is-actief' => ($menu ?? '') === $key])>{{ $label }}</a>
+			@endforeach
+		</nav>
 		<aside class="bg2-zijkolom">
 			<nav class="bg2-zijlijst" style="flex:none" aria-label="Klantportaal">
 				<div class="bg2-zijlijst-kop">{{ $c->client->name }}</div>

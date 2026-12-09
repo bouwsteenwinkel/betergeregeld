@@ -393,3 +393,11 @@ body { font-size: 17px; line-height: 1.55; }
 .bg2-formulier-1 > .bg2-knop { justify-self: start; }
 .bg2-formulier-1 select, .bg2-formulier-1 input, .bg2-formulier-1 textarea { width: 100%; }
 .bg2-bericht a, .bg2-tabel td a { color: #245563; text-decoration: underline; text-underline-offset: 2px; }
+/* Telefoon: eerst de inhoud, dan het zijmenu. Het portaal krijgt bovenaan een compacte tabbalk. */
+.bg2-portaal-tabs { display: none; }
+@media (max-width: 900px) {
+	.bg2-twee > .bg2-zijkolom { order: 2; }
+	.bg2-portaal-tabs { display: flex; overflow-x: auto; gap: 0; margin: 0 0 16px; border-bottom: 1px solid #DAD7D0; width: 100%; }
+	.bg2-portaal-tabs a { flex: 0 0 auto; padding: 10px 14px; color: #3E4A54; text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
+	.bg2-portaal-tabs a.is-actief { color: #1C2733; border-bottom-color: #245563; }
+}
