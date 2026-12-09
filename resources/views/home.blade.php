@@ -27,17 +27,31 @@
 
 @section('content')
 
-<div class="bg2-fotoband">
-	<img src="/images/site/werkplek.webp" alt="Werkplek van een ontwikkelaar aan de gracht" width="1536" height="1024" fetchpriority="high">
-</div>
+{{-- Openingsscherm: tekst met actieknoppen links, foto rechts, zodat de knop op een laptopscherm
+     (1536x695) direct in beeld is zonder te scrollen (9-12-2026, opmerking Joshua). --}}
+<section class="bg2-wit bg2-onderrand">
+	<div class="bg2-wrap bg2-held">
+		<div class="bg2-held-tekst">
+			<h1 class="bg2-h1">Maatwerksoftware, websites en koppelingen voor het mkb</h1>
+			<p class="bg2-tekst bg2-held-lead">Wij bouwen software voor bedrijven die meer uit hun systemen willen halen: een klantportaal, een koppeling tussen webshop en boekhouding, of een website die rechtstreeks uit uw administratie gevuld wordt. Met AI waar het helpt.</p>
+			<div class="bg2-held-knoppen">
+				<a href="/nl/afspraak" class="bg2-knop" data-track="home_afspraak">Plan een kennismakingsgesprek</a>
+				<a href="tel:+31882545101" class="bg2-knop-rand" data-track="home_bellen">Bel 088 254 5101</a>
+			</div>
+			<p class="bg2-klein bg2-held-klant">Al klant? <a href="/nl/contact?soort=ticket">Meld een storing of vraag</a> of <a href="/nl/portaal">log in op het klantportaal</a>.</p>
+		</div>
+		<div class="bg2-held-foto">
+			<img src="/images/site/werkplek.webp" alt="Werkplek van een ontwikkelaar aan de gracht" width="1536" height="1024" fetchpriority="high">
+		</div>
+	</div>
+</section>
 
 <section class="bg2-wit bg2-onderrand">
 	<div class="bg2-wrap bg2-twee">
 		<div class="bg2-breed">
-			<h1 class="bg2-h1">Maatwerksoftware, websites en koppelingen voor het mkb</h1>
-			<p class="bg2-tekst">Beter Geregeld bouwt software voor bedrijven die meer uit hun systemen willen halen. Denk aan een klantportaal, een koppeling tussen webshop en boekhouding of een website die rechtstreeks uit uw eigen administratie gevuld wordt. Waar het helpt, verwerken we AI in die software, bijvoorbeeld om documenten of e-mail automatisch te laten verwerken.</p>
-			<p class="bg2-tekst">We doen dit sinds 1989, eerst als VOS automatisering en later als ICM Groep. Ontwerp, bouw en support doen we zelf, met een vast team in Bussum.</p>
-			<a href="/nl/afspraak" class="bg2-knop" data-track="home_afspraak">Vraag een kennismakingsgesprek aan</a>
+			<h2 class="bg2-h2">Sinds 1989, met een vast team in Bussum</h2>
+			<p class="bg2-tekst">We begonnen als VOS electronics en werkten later als VOS automatisering en ICM Groep. Ontwerp, bouw en support doen we zelf. Waar het helpt, verwerken we AI in de software, bijvoorbeeld om documenten of e-mail automatisch te laten verwerken.</p>
+			<p class="bg2-tekst">Na oplevering blijven we verantwoordelijk voor beheer en support. Meldingen lopen via een ticket, zodat altijd duidelijk is wie ermee bezig is.</p>
 		</div>
 		<aside class="bg2-zijlijst">
 			<div class="bg2-zijlijst-kop">Direct naar</div>

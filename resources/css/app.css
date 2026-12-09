@@ -417,3 +417,25 @@ body { font-size: 17px; line-height: 1.55; }
 .bg2-toollijst li { border-top: 1px solid #DAD7D0; padding: 10px 0; }
 .bg2-toollijst a { display: block; font-weight: 600; color: #245563; }
 .bg2-toollijst span { display: block; font-size: 15px; color: #5A6670; }
+
+/* Sticky kop (9-12-2026): bovenbalk + kop samen; compacter na scrollen. */
+.bg2-plakkop { position: sticky; top: 0; z-index: 50; }
+.bg2-plakkop.is-compact .bg2-kop-rij { padding-top: 8px; padding-bottom: 8px; align-items: center; }
+.bg2-plakkop.is-compact .bg2-logo-naam { font-size: 22px; }
+.bg2-plakkop.is-compact .bg2-logo-sub { display: none; }
+html { scroll-padding-top: 130px; }
+@media (max-width: 640px) { .bg2-plakkop.is-compact .bg2-top { display: none; } html { scroll-padding-top: 80px; } }
+
+/* Openingsscherm homepage: knop direct in beeld. */
+.bg2-held { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; padding-top: 36px; padding-bottom: 36px; }
+.bg2-held .bg2-h1 { margin-top: 0; }
+.bg2-held-lead { font-size: 19px; }
+.bg2-held-knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 14px; }
+.bg2-held-klant a { color: #245563; }
+.bg2-held-foto img { display: block; width: 100%; height: 400px; object-fit: cover; object-position: center 55%; }
+@media (max-width: 900px) {
+	.bg2-held { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
+	.bg2-held-foto { order: 2; }
+	.bg2-held-foto img { height: 220px; }
+	.bg2-held-lead { font-size: 17px; }
+}

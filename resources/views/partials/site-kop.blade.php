@@ -11,6 +11,9 @@
 	$kopActief = fn (bool $actief) => $actief ? ' is-actief' : '';
 	$kopTicket = '/' . $currentLocale . '/contact?soort=ticket';
 @endphp
+{{-- Bovenbalk + kop blijven samen bovenaan staan (sticky, 9-12-2026 op verzoek van Joshua);
+     na een stukje scrollen wordt de kop compacter via de klasse is-compact (script in de layout). --}}
+<div class="bg2-plakkop" id="bg2-plakkop">
 <div class="bg2-top">
 	<div class="bg2-wrap bg2-top-rij">
 		<a href="tel:+31882545101" class="bg2-top-tel">{{ $en ? 'Call us' : 'Bel ons' }}: 088 254 5101</a>
@@ -92,3 +95,4 @@
 		</div>
 	</div>
 </header>
+</div>

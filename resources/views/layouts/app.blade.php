@@ -190,6 +190,17 @@
 	@endphp
 
 	@include('partials.site-kop')
+	<script>
+		// Kop compacter maken na een stukje scrollen (geen animatie nodig, werkt ook bij reduced motion).
+		(function () {
+			var kop = document.getElementById('bg2-plakkop');
+			if (!kop) return;
+			var aan = false;
+			function check() { var nu = window.scrollY > 60; if (nu !== aan) { aan = nu; kop.classList.toggle('is-compact', nu); } }
+			window.addEventListener('scroll', check, { passive: true });
+			check();
+		})();
+	</script>
 
 	<script>
 		(function () {
