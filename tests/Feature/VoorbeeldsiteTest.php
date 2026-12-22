@@ -103,6 +103,25 @@ class VoorbeeldsiteTest extends TestCase
 		$this->get('https://rankdata.betergeregeld.com/nl')->assertOk();
 	}
 
+	public function test_kale_naam_werkt_alleen_als_het_voorbeeld_zo_heet(): void
+	{
+		Cache::put('channel_network_live', [], 60);
+		// Nog geen voorbeeld met deze naam: gewoon door naar de site (die stuurt / door naar /nl).
+		$this->op('', 'jaden')->assertRedirect();
+
+		$this->site->forceFill(['subdomein' => 'jaden'])->save();
+		$r = $this->op('', 'jaden')->assertOk();
+		$this->assertStringContainsString('Jaden', $r->getFile()->getContent());
+		$this->assertStringContainsString('noindex', $r->headers->get('X-Robots-Tag'));
+		$this->op('bestaat-niet', 'jaden')->assertNotFound();
+
+		$this->site->update(['actief' => false]);
+		$this->op('', 'jaden')->assertNotFound();
+
+		$this->get('https://betergeregeld.com/nl')->assertOk();
+		$this->get('https://www.betergeregeld.com/nl')->assertOk();
+	}
+
 	public function test_beheerscherm_maakt_en_vernieuwt_links(): void
 	{
 		$this->actingAs(new class extends User

@@ -4,17 +4,21 @@ namespace App\Http\Middleware;
 
 use App\Models\Voorbeeldsite;
 use Closure;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Toont een voorbeeldsite op {naam}-{code}.betergeregeld.com.
+ * Toont een voorbeeldsite op {naam}-{code}.betergeregeld.com, of op een kale naam
+ * ({naam}.betergeregeld.com) als het subdomein van het voorbeeld zo is ingesteld.
+ * Een kale naam is te raden: zet er altijd Cloudflare Access (e-mailcode) voor.
  *
  * Globale middleware, dus vóór sessies en routes: op zo'n adres is niets van de rest van
  * de app bereikbaar (geen login, geen admin). Klopt de code niet, is de link ingetrokken
  * of verlopen, of bestaat het bestand niet, dan is het antwoord steeds dezelfde 404.
- * Alle andere domeinen gaan ongemoeid door, zonder databasevraag.
+ * Andere domeinen gaan ongemoeid door, zonder databasevraag; andere subdomeinen van het
+ * domein kosten één vraag op de unieke index en gaan door als er geen voorbeeld bij hoort.
  */
 class ToonVoorbeeldsite
 {
@@ -40,7 +44,14 @@ class ToonVoorbeeldsite
 	{
 		$subdomein = $this->subdomein($request);
 		if ($subdomein === null) {
-			return $next($request);
+			// Kale naam (jaden.betergeregeld.com): alleen als er echt een voorbeeld met die naam
+			// is, anders gaat het verzoek gewoon door (www, ipv4 en andere subdomeinen van de site).
+			// Zo'n adres is te raden: zet er altijd Cloudflare Access (e-mailcode) voor.
+			$naam = $this->kaleNaam($request);
+			if ($naam === null || ! $this->bestaat($naam)) {
+				return $next($request);
+			}
+			$subdomein = $naam;
 		}
 
 		$site = Voorbeeldsite::query()->where('subdomein', $subdomein)->first();
@@ -60,6 +71,27 @@ class ToonVoorbeeldsite
 		$antwoord->isNotModified($request);
 
 		return $this->beveilig($antwoord, $ext === 'html');
+	}
+
+	/** Of er een voorbeeld met dit subdomein is. Zonder tabel (verse database) gewoon nee. */
+	private function bestaat(string $subdomein): bool
+	{
+		try {
+			return Voorbeeldsite::query()->where('subdomein', $subdomein)->exists();
+		} catch (QueryException) {
+			return false;
+		}
+	}
+
+	/** Eén kaal label onder het domein (geen www/ipv4/ipv6), anders null. */
+	private function kaleNaam(Request $request): ?string
+	{
+		$patroon = '/^([a-z0-9][a-z0-9-]{1,40})\.' . preg_quote(strtolower((string) config('voorbeelden.domein')), '/') . '$/D';
+		if (! preg_match($patroon, strtolower($request->getHost()), $m) || in_array($m[1], ['www', 'ipv4', 'ipv6'], true)) {
+			return null;
+		}
+
+		return $m[1];
 	}
 
 	/** Het subdomein als dit een adres met een code is, anders null. */
