@@ -66,6 +66,12 @@ use Illuminate\Support\Facades\Route;
 // loze routes hieronder, anders vangt '/' het channel-domein af.
 require __DIR__ . '/channels.php';
 
+// Oude, te raden adressen van voorbeeldsites. Bewust NIET door naar het nieuwe adres:
+// dan zou iedereen die het oude pad raadt alsnog de geheime link krijgen.
+Route::get('/{oud}/{pad?}', fn () => redirect('/voorbeeld-verhuisd', 302))
+    ->where(['oud' => 'janvoorbeeld(-v2)?', 'pad' => '.*']);
+Route::view('/voorbeeld-verhuisd', 'voorbeeld-verhuisd');
+
 // Afsprakenplanner (platform-breed; werkt op elk trigger-domein, same-origin).
 Route::prefix('afspraak')->group(function () {
     Route::get('/beschikbaarheid', [\App\Http\Controllers\AppointmentController::class, 'availability']);

@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // set and URL::route() generates http:// links under HTTPS pages.
         $middleware->trustProxies(at: '*');
 
+        // Voorbeeldsites op {naam}-{code}.betergeregeld.com. Globaal en na TrustProxies,
+        // zodat op zo'n adres verder niets van de app bereikbaar is.
+        $middleware->append(\App\Http\Middleware\ToonVoorbeeldsite::class);
+
         // Klik-herkomst vastleggen. Op de hele web-groep en niet alleen op de
         // channel-routes, omdat de afspraken-API (POST /afspraak/boeken) daarbuiten
         // valt terwijl juist daar een lead ontstaat. Append: moet ná EncryptCookies
