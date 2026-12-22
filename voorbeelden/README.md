@@ -9,7 +9,7 @@ zien op `https://{naam}-{code}.betergeregeld.com/`.
 3. Kopieer de link en stuur die naar de klant.
 
 Zet codes of volledige links nooit in deze repo. Bestanden in `public/` met hetzelfde pad
-(zoals `/favicon.svg`) gaan voor; gebruik in een voorbeeld dus bijvoorbeeld `/assets/favicon.svg`.
+(zoals `/favicon.svg`) gaan voor; zet iconen van een voorbeeld dus onder `/assets/`.
 
 `jaden` komt uit `~/casas-de-jan`, branch `v2-bedrijf`:
 `python build.py --preview=<pad naar deze repo>/voorbeelden/jaden --base=`
