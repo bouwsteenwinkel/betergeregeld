@@ -22,18 +22,18 @@ class OpenProviderPing extends Command
         $this->info("OpenProvider-bereikbaarheid vanaf deze server → {$base}\n");
 
         $modes = [
-            'IPv4 (geforceerd)' => \CURL_IPRESOLVE_V4,
-            'IPv6 (geforceerd)' => \CURL_IPRESOLVE_V6,
-            'auto'              => \CURL_IPRESOLVE_WHATEVER,
+            'IPv4 (geforceerd)' => 'v4',
+            'IPv6 (geforceerd)' => 'v6',
+            'auto'              => null,
         ];
 
         foreach ($modes as $label => $mode) {
             $t0 = microtime(true);
             try {
-                $r = Http::withOptions([
-                        'verify' => CaBundle::getSystemCaRootBundlePath(),
-                        'curl'   => [\CURLOPT_IPRESOLVE => $mode],
-                    ])
+                $r = Http::withOptions(array_filter([
+                        'verify'           => CaBundle::getSystemCaRootBundlePath(),
+                        'force_ip_resolve' => $mode,
+                    ]))
                     ->timeout(20)
                     ->get($base . '/');
                 $ms = round((microtime(true) - $t0) * 1000);
